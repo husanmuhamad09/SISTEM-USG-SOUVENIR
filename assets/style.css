@@ -1,0 +1,240 @@
+:root {
+  --g: #166534;
+  --g2: #15803d;
+  --gl: #ecf7ee;
+  --y: #facc15;
+  --bg: #f8fbf7;
+  --t: #14231a;
+  --m: #5f7366;
+  --b: #dbe8dd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--t);
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Logo UNUSA + Teks Berjalan Header */
+.brand-ticker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.brand-ticker-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-ticker-viewport {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 250px;
+  max-width: 55vw;
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.brand-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 32px;
+  animation: usgalleryTicker 11s linear infinite;
+  font-size: 0.88rem;
+  font-weight: 700;
+  will-change: transform;
+}
+
+.brand-ticker-viewport:hover .brand-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes usgalleryTicker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Gaya Khusus Panel Admin (tetap dipertahankan) */
+.adm {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+
+.side {
+  background: var(--g);
+  color: #fff;
+  padding: 20px 14px;
+}
+
+.side .brand {
+  display: block;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin-bottom: 22px;
+}
+
+.side .brand span {
+  color: var(--y);
+}
+
+.side a {
+  display: block;
+  color: #d6ecdc;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.side a:hover,
+.side a.on {
+  background: var(--g2);
+  color: #fff;
+}
+
+.cont {
+  padding: 26px;
+  overflow: auto;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.stat {
+  background: #fff;
+  border: 1px solid var(--b);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.stat b {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--g);
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--b);
+}
+
+.tbl th,
+.tbl td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--b);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tbl th {
+  background: var(--gl);
+  font-size: 0.9rem;
+}
+
+.tbl img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.box {
+  background: #fff;
+  border: 1px solid var(--b);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 24px 0;
+  max-width: 520px;
+}
+
+.inl {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.inl label {
+  margin: 0;
+}
+
+.pill {
+  background: var(--gl);
+  color: var(--g);
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.login {
+  max-width: 360px;
+  margin: 12vh auto;
+}
+
+@media (max-width: 800px) {
+  .adm {
+    grid-template-columns: 1fr;
+  }
+  .side {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .side .brand {
+    margin: 0 10px 0 0;
+  }
+  .brand-ticker-logo {
+    height: 30px;
+  }
+  .brand-ticker-viewport {
+    width: 175px;
+    max-width: 48vw;
+  }
+  .brand-ticker-track {
+    font-size: 0.8rem;
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-ticker-track {
+    animation: none;
+  }
+}
+
+@media print {
+  .side,
+  .no-print {
+    display: none;
+  }
+  .adm {
+    display: block;
+  }
+}
